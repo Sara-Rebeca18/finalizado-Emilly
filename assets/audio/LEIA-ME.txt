@@ -1,0 +1,6 @@
+Esta pasta fica vazia de propósito.
+
+A trilha ambiente do museu é sintetizada no navegador (js/script.js, seção 5) e não usa arquivos de áudio.
+Músicas de Baco Exu do Blues não devem ser colocadas aqui: use apenas o player incorporado oficial
+(botão "Ouvir no player oficial", dentro de cada obra).
+Se quiser uma trilha própria, coloque aqui um áudio de sua autoria ou com licença livre.
