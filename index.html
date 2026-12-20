@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O INEFÁVEL — Uma coleção de tudo aquilo que não soube ser esquecido</title>
+  <meta name="claude:search" content="Museu virtual em 3D de arte e literatura, aberto à noite. O visitante caminha por uma galeria escura com molduras douradas, ouve uma trilha ambiente opcional e lê, em um manuscrito antigo no centro da sala, a carta O Museu de Tudo Aquilo que Fomos. Ao redor, 20 capas de músicas de Baco Exu do Blues dialogam com trechos da carta. Parecido com uma exposição de galeria clássica, melancólica e cinematográfica.">
+  <meta name="description" content="O Inefável: um museu virtual de arte e literatura. No centro da galeria, a carta “O Museu de Tudo Aquilo que Fomos”.">
+  <meta name="theme-color" content="#100D0B">
+
+  <!-- Tipografia clássica (Google Fonts). Sem conexão, o site usa Georgia/Times como reserva. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Símbolos SVG reutilizáveis (selo da exposição e ornamento de canto) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="seal-arc" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/>
+      <symbol id="seal" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width=".5"/>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width=".5"/>
+        <text font-family="Cinzel, Georgia, serif" font-size="6.6" fill="currentColor">
+          <textPath href="#seal-arc" textLength="252" lengthAdjust="spacing">O INEFÁVEL · TUDO AQUILO QUE FOMOS ·</textPath>
+        </text>
+        <path d="M43 67 C49 63 55 63 60 66 C65 63 71 63 77 67 V52 C71 48 65 48 60 51 C55 48 49 48 43 52 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M60 51 V66" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M47 55 C51 53 54 53 57 55 M47 59 C51 57 54 57 57 59 M63 55 C66 53 69 53 73 55 M63 59 C66 57 69 57 73 59" fill="none" stroke="currentColor" stroke-width=".6" opacity=".8"/>
+      </symbol>
+      <symbol id="corner" viewBox="0 0 60 60">
+        <path d="M3 57 V11 Q3 3 11 3 H57" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M10 50 V18 Q10 10 18 10 H50" fill="none" stroke="currentColor" stroke-width=".9"/>
+        <circle cx="11" cy="11" r="3.4" fill="currentColor"/>
+        <path d="M19 19 q9 0 9 9 q0 6 -6 6 q-5 0 -5 -5 q0 -4 4 -4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M27 6 q6 5 13 0 M6 27 q5 6 0 13" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </symbol>
+      <symbol id="chev-l" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="chev-r" viewBox="0 0 24 24"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <noscript>
+    <div class="noscript">Este museu precisa de JavaScript para abrir as portas. Ative-o e recarregue a página.</div>
+  </noscript>
+
+  <!-- ===== Tela de entrada ===== -->
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <div class="intro-inner">
+      <svg class="intro-seal" aria-hidden="true"><use href="#seal"/></svg>
+      <h1 id="intro-title" class="intro-title">O INEFÁVEL</h1>
+      <p class="intro-sub">Uma coleção de tudo aquilo que não soube ser esquecido.</p>
+      <div class="rule" aria-hidden="true"><span></span><i>❖</i><span></span></div>
+      <p class="intro-note">Um museu de arte e literatura, aberto à noite, para uma única carta e para as canções de Baco Exu do Blues que a acompanham.</p>
+      <button id="enter" class="btn-enter" type="button">Entrar na exposição</button>
+      <p class="intro-foot">Projeto autoral, sem fins comerciais. Capas, nomes e músicas pertencem aos seus respectivos titulares.</p>
+    </div>
+  </section>
+
+  <!-- ===== A galeria (cena 3D em CSS) ===== -->
+  <main id="viewport" class="viewport" tabindex="0" aria-label="Galeria do museu. Use as setas do teclado, a roda do mouse ou arraste para caminhar.">
+    <div class="rig" id="rig">
+      <div class="world" id="world">
+
+        <div class="wall-bg"></div>
+
+        <div class="floor" id="floor">
+          <div class="floor-wood"></div>
+          <div class="pools" id="pools"></div>
+          <div class="floor-shine"></div>
+        </div>
+
+        <!-- Camada de arquitetura (pilastras, rodapé, trilho de luz) -->
+        <div class="layer detail-layer" id="detailLayer">
+          <div class="crown"></div>
+          <div class="track-rail"></div>
+          <div class="baseboard"></div>
+        </div>
+
+        <!-- Camada das obras (quadros, luzes, placas) — recebe as molduras via JS -->
+        <div class="layer art-layer" id="artLayer">
+
+          <!-- Entrada: placa, texto de parede -->
+          <section class="entrance" aria-label="Entrada da exposição">
+            <svg class="ent-seal" aria-hidden="true"><use href="#seal"/></svg>
+            <h2 class="ent-title">O INEFÁVEL</h2>
+            <p class="ent-sub">Uma coleção de tudo aquilo que não soube ser esquecido.</p>
+            <div class="brass-plate"><span>Exposição permanente</span><i>·</i><span>Sala única</span><i>·</i><span>Entrada livre</span></div>
+            <div class="wall-text">
+              <p>Este museu foi construído para guardar o que o tempo não soube apagar: lembranças, sentimentos e a beleza que sobrevive a quem a viu.</p>
+              <p>Ao centro, uma carta — <em>O Museu de Tudo Aquilo que Fomos</em> — é o motivo de toda a exposição. As capas e canções ao redor foram escolhidas para conversar com ela.</p>
+              <p class="wt-hint">Caminhe devagar. Toque numa moldura para se aproximar.</p>
+            </div>
+          </section>
+
+          <!-- Obra central -->
+          <section class="art art-letter" id="art-letter" style="--x:500">
+            <div class="lamp-set" aria-hidden="true">
+              <i class="lamp l1"></i><i class="lamp l2"></i><i class="lamp l3"></i>
+            </div>
+            <div class="wash" aria-hidden="true"></div>
+            <div class="beam" aria-hidden="true"></div>
+            <button class="frame frame-letter" id="open-letter" type="button" aria-label="Abrir a carta: O Museu de Tudo Aquilo que Fomos">
+              <svg class="orn o-tl" aria-hidden="true"><use href="#corner"/></svg>
+              <svg class="orn o-tr" aria-hidden="true"><use href="#corner"/></svg>
+              <svg class="orn o-bl" aria-hidden="true"><use href="#corner"/></svg>
+              <svg class="orn o-br" aria-hidden="true"><use href="#corner"/></svg>
+              <span class="mat">
+                <span class="manuscript" aria-hidden="true">
+                  <span class="ms-kicker">Carta</span>
+                  <span class="ms-title">O Museu de Tudo<br>Aquilo que Fomos</span>
+                  <span class="ms-rule"><i></i><b>❖</b><i></i></span>
+                  <span class="ms-incipit">Que memórias bonitas guardo em meu ser.</span>
+                  <span class="ms-lines"></span>
+                  <svg class="ms-seal"><use href="#seal"/></svg>
+                  <span class="ms-read">Clique para ler</span>
+                </span>
+              </span>
+            </button>
+            <div class="plate">
+              <div class="plate-in">
+                <span class="plate-kicker">Obra central</span>
+                <span class="plate-title">O Museu de Tudo Aquilo que Fomos</span>
+                <span class="plate-meta">Carta · manuscrito sobre papel envelhecido</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Inscrição na parede -->
+          <blockquote class="inscription">
+            <p>Há belezas que não precisam permanecer para serem eternas.</p>
+          </blockquote>
+
+          <!-- Assinatura visual da exposição (fim da sala) -->
+          <div class="signature" aria-hidden="true">
+            <svg><use href="#seal"/></svg>
+            <span>O INEFÁVEL</span>
+          </div>
+        </div>
+
+        <!-- Props em primeiro plano (profundidade real) -->
+        <div class="prop bench" aria-hidden="true">
+          <svg viewBox="0 0 240 70" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="bw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3220"/><stop offset="1" stop-color="#241710"/></linearGradient>
+              <linearGradient id="bw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b11"/><stop offset="1" stop-color="#150d08"/></linearGradient>
+              <linearGradient id="bw3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(164,123,66,0)"/><stop offset=".5" stop-color="rgba(164,123,66,.28)"/><stop offset="1" stop-color="rgba(164,123,66,0)"/></linearGradient>
+            </defs>
+            <path d="M18 8 H222 L232 22 H8 Z" fill="url(#bw1)"/>
+            <rect x="8" y="22" width="224" height="11" fill="url(#bw2)"/>
+            <path d="M18 8 H222 L232 22 H8 Z" fill="url(#bw3)"/>
+            <rect x="20" y="33" width="14" height="34" fill="#1b110a"/>
+            <rect x="206" y="33" width="14" height="34" fill="#1b110a"/>
+            <rect x="34" y="42" width="172" height="5" fill="#1b110a"/>
+            <rect x="8" y="33" width="224" height="1.4" fill="rgba(164,123,66,.35)"/>
+          </svg>
+        </div>
+
+        <a class="prop pedestal" id="open-book" href="https://open.spotify.com/playlist/4vplTtmwvNQfqFuKHgQVQB" target="_blank" rel="noopener noreferrer" aria-label="Abrir a playlist no Spotify, em uma nova aba">
+          <span class="vitrine">
+            <svg class="book" viewBox="0 0 140 70" aria-hidden="true">
+              <defs>
+                <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdb98f"/><stop offset=".85" stop-color="#efe2c8"/><stop offset="1" stop-color="#bba67a"/></linearGradient>
+                <linearGradient id="pg2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#cdb98f"/><stop offset=".85" stop-color="#efe2c8"/><stop offset="1" stop-color="#bba67a"/></linearGradient>
+              </defs>
+              <path d="M4 52 L70 62 L136 52 L136 56 L70 67 L4 56 Z" fill="#3a2514"/>
+              <path d="M6 14 L68 22 L68 60 L6 50 Z" fill="url(#pg1)" stroke="#8d7647" stroke-width=".6"/>
+              <path d="M134 14 L72 22 L72 60 L134 50 Z" fill="url(#pg2)" stroke="#8d7647" stroke-width=".6"/>
+              <path d="M68 22 L72 22 L72 60 L68 60 Z" fill="#6b5030"/>
+              <g stroke="#6b5030" stroke-width=".55" opacity=".75" fill="none">
+                <path d="M12 21 L63 27.4 M12 26 L63 32.4 M12 31 L63 37.4 M12 36 L63 42.4 M12 41 L63 47.4"/>
+                <path d="M77 27.4 L128 21 M77 32.4 L128 26 M77 37.4 L128 31 M77 42.4 L128 36"/>
+              </g>
+              <text x="102" y="45" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="9" fill="#3a2514" transform="rotate(-5 102 45)">inefável</text>
+            </svg>
+            <span class="glass" aria-hidden="true"></span>
+          </span>
+          <span class="column"><span class="p-plate">Nossa playlist</span></span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="motes" id="motes" aria-hidden="true"></div>
+  </main>
+
+  <!-- ===== Interface discreta ===== -->
+  <a id="brand" class="brand" href="#" aria-label="Voltar à entrada do museu">O INEFÁVEL</a>
+
+  <div class="audio" id="audio" role="group" aria-label="Trilha sonora ambiente">
+    <button id="a-play" type="button" aria-label="Reproduzir trilha ambiente" title="Reproduzir trilha ambiente">
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5 L18.5 12 L8 18.5 Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5.5 H11 V18.5 H8 Z M13 5.5 H16 V18.5 H13 Z" fill="currentColor"/></svg>
+    </button>
+    <button id="a-mute" type="button" aria-label="Silenciar" title="Silenciar (M)">
+      <svg viewBox="0 0 24 24" class="i-vol"><path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/><path d="M16 9 Q18.5 12 16 15 M18.5 6.8 Q23 12 18.5 17.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" class="i-muted"><path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/><path d="M16.5 9.5 L21.5 14.5 M21.5 9.5 L16.5 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <input id="a-vol" type="range" min="0" max="100" value="45" aria-label="Volume">
+    <span class="audio-label" id="a-label">Trilha ambiente</span>
+  </div>
+
+  <p id="hint" class="hint">Arraste, use as setas ← → ou a roda do mouse para caminhar</p>
+
+  <nav class="hud" id="hud" aria-label="Navegação da galeria">
+    <div class="hud-pill">
+      <button id="nav-prev" type="button" aria-label="Obra anterior"><svg viewBox="0 0 24 24"><use href="#chev-l"/></svg></button>
+      <div class="hud-mid">
+        <span class="hud-chapter" id="hud-chapter" aria-live="polite">Entrada</span>
+        <span class="hud-track" id="hud-track" role="slider" aria-label="Posição na galeria" aria-valuemin="0" aria-valuemax="100"><i class="hud-fill" id="hud-fill"></i><b class="hud-mark" id="hud-mark"></b><b class="hud-pos" id="hud-pos"></b></span>
+      </div>
+      <button id="nav-next" type="button" aria-label="Próxima obra"><svg viewBox="0 0 24 24"><use href="#chev-r"/></svg></button>
+    </div>
+    <button id="nav-letter" class="hud-jump" type="button">Ir à carta</button>
+  </nav>
+
+  <!-- ===== Visualização ampliada de uma obra ===== -->
+  <section id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" aria-hidden="true">
+    <div class="viewer-card">
+      <div class="viewer-art" id="v-art"></div>
+      <div class="viewer-info">
+        <p class="v-kicker" id="v-kicker"></p>
+        <h2 class="v-title" id="v-title"></h2>
+        <p class="v-meta" id="v-meta"></p>
+        <p class="v-track" id="v-track"></p>
+        <div class="v-ornament" aria-hidden="true"><span></span><i>❖</i><span></span></div>
+        <h3 class="v-h">Sobre a música</h3>
+        <div class="v-bio" id="v-bio"></div>
+        <h3 class="v-h">Sobre o autor</h3>
+        <p class="v-bio" id="v-autor"></p>
+        <details class="v-poema" id="v-poema">
+          <summary id="v-poema-sum">Poema</summary>
+          <div class="v-poema-body" id="v-poema-body"></div>
+        </details>
+        <div class="v-actions">
+          <a id="v-open" class="btn-ghost" href="#" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a>
+          <button id="v-letter" class="btn-ghost" type="button">Ler a carta</button>
+        </div>
+        <p class="v-missing" id="v-missing" hidden></p>
+      </div>
+    </div>
+    <button class="v-nav v-prev" id="v-prev" type="button" aria-label="Obra anterior"><svg viewBox="0 0 24 24"><use href="#chev-l"/></svg></button>
+    <button class="v-nav v-next" id="v-next" type="button" aria-label="Próxima obra"><svg viewBox="0 0 24 24"><use href="#chev-r"/></svg></button>
+    <button class="close" id="v-close" type="button" aria-label="Fechar e voltar à galeria">×</button>
+  </section>
+
+  <!-- ===== Modo de leitura da carta ===== -->
+  <section id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="r-title" aria-hidden="true">
+    <div class="reader-bar" id="r-progress" aria-hidden="true"><i></i></div>
+    <div class="reader-tools">
+      <button id="r-sound" type="button" aria-label="Ligar ou desligar a trilha ambiente" title="Trilha ambiente">♪</button>
+      <button id="r-smaller" type="button" aria-label="Diminuir o texto">A−</button>
+      <button id="r-bigger" type="button" aria-label="Aumentar o texto">A+</button>
+      <button class="close" id="r-close" type="button" aria-label="Fechar a leitura e voltar à galeria">×</button>
+    </div>
+    <div class="reader-scroll" id="r-scroll" tabindex="-1">
+      <article class="manuscrito" id="manuscrito">
+        <header class="ms-head">
+          <p class="ms-h-kicker">Carta</p>
+          <h2 id="r-title" class="ms-h-title">O Museu de Tudo Aquilo que Fomos</h2>
+          <div class="ms-h-rule" aria-hidden="true"><span></span><i>❖</i><span></span></div>
+        </header>
+        <div class="ms-body" id="ms-body">
+          <p>Que memórias bonitas guardo em meu ser. Seus olhos estão marcados em minha mente, pois um dia foram portais para onde a minha paz se encontrava. E há qualquer coisa de profundamente injusta no tempo: ele nos permite contemplar certas belezas, mas não nos concede a eternidade necessária para compreendê-las.</p>
+          <p>Sua risada ainda ecoa nesta casa que um dia já foi cheia. Cheia de amor, de dor, de tristeza e de todas as pequenas manifestações da existência que, embora ordinárias aos olhos do mundo, adquiriram uma importância quase sagrada quando acompanhadas de sua presença.</p>
+          <p>Hoje não me pergunto nada, mas houve um dia em que a dúvida reinava. Poderia eu ter feito algo diferente? Haveria alguma palavra capaz de prolongar aqueles instantes? Queria compreender o que se passava em sua mente, percorrer os pensamentos que habitavam seu silêncio, descobrir os pequenos universos que existiam por detrás de seus olhos. Queria conhecer até mesmo aquilo que você não sabia explicar sobre si mesma.</p>
+          <p>Talvez porque, durante algum tempo, conhecer você tenha parecido uma das mais belas possibilidades que a vida poderia me oferecer.</p>
+          <p>Há pessoas cuja existência não se limita àquilo que apresentam ao mundo. Elas carregam consigo uma espécie de poesia involuntária, uma beleza que não depende de adornos, de gestos ensaiados ou de qualquer esforço para serem admiradas. Simplesmente existem. E, de alguma maneira inexplicável, sua existência parece tornar o mundo um lugar mais digno de contemplação.</p>
+          <p class="curto">Você sempre me pareceu assim.</p>
+          <p>Se me fosse concedida a tarefa de definir a graciosidade, temo que não procuraria em dicionários, esculturas gregas ou pinturas renascentistas. Pensaria em você. Não porque lhe faltem imperfeições, mas porque existe uma beleza que não se deixa reduzir à simetria das formas. Uma beleza que reside na maneira como alguém ocupa o espaço, na espontaneidade de um sorriso, na delicadeza de um movimento, na singularidade de uma voz. E você, mesmo sem saber, parecia reunir tantas dessas pequenas maravilhas.</p>
+          <p>Há algo de quase celestial na maneira como minha memória a contempla. Seus olhos, sua expressão, sua maneira de sorrir; detalhes que talvez tenham passado despercebidos por você, mas que, em mim, adquiriram a permanência das coisas que não deveriam ser esquecidas.</p>
+          <p>E aqui me ocorre uma possibilidade: talvez eu tenha inventado parte daquilo que tanto admiro.</p>
+          <p>Talvez a memória tenha retirado suas arestas, suavizado suas contradições e revestido de ouro os lugares onde a realidade não alcançava. Talvez tenha feito de seus gestos ordinários acontecimentos extraordinários, de suas palavras simples pequenas revelações e de sua existência humana uma espécie de obra que não admite retoques.</p>
+          <p class="curto">Mas que idealização bonita!</p>
+          <p>Se houve exagero, houve também encanto. Se houve fantasia, ela nasceu de algo que meus olhos um dia contemplaram e que meu coração, por razões que desconheço, decidiu preservar com tamanha devoção. Não pretendo atribuir-lhe uma perfeição que pertence somente aos deuses, tampouco ignorar sua humanidade. Há beleza, inclusive, na possibilidade de que você jamais tenha sido aquilo que imaginei. Pois talvez a minha admiração diga tanto sobre a maneira como você existia quanto sobre a maneira como eu era capaz de enxergá-la.</p>
+          <p>Lembro do Pequeno Príncipe diante do jardim de rosas. Ele acreditava ter uma flor única no mundo e descobriu cinco mil iguais a ela. Chorou. E depois compreendeu: a sua rosa não era a mais rara de todas; era a rosa a quem ele tinha dado o seu tempo. Foi o tempo, e não a raridade, que a tornou insubstituível. Talvez comigo tenha sido assim. Podem existir mil outras belezas pelo mundo, e certamente existem, mas nenhuma delas foi a que eu cativei, nem a que me cativou. E a raposa avisou que quem cativa fica responsável, para sempre, por aquilo que cativou. Pois me responsabilizo: guardo você com cuidado, sem prendê-la.</p>
+          <p class="curto">E, ainda assim, permanece o inefável.</p>
+          <p>Essa palavra tão pequena diante de um sentimento tão vasto. O inefável é aquilo que existe para além da linguagem, aquilo que a boca tenta alcançar e não consegue, aquilo que os olhos reconhecem antes mesmo que a razão encontre uma explicação. É a incapacidade de traduzir em palavras a dimensão de alguma coisa que, embora não possamos nomear, sabemos que nos atravessou.</p>
+          <p class="curto">Você me parece pertencer a essa categoria de coisas.</p>
+          <p>Não sei se seria capaz de descrevê-la mesmo que me fossem concedidas todas as palavras já escritas pela humanidade. Poderia recorrer aos versos de Camões, à sensibilidade de Rilke, à melancolia de Florbela, às metáforas de Cecília, aos universos de Pessoa. Poderia tomar emprestada a linguagem dos poetas que passaram a vida tentando traduzir o indizível. Ainda assim, ao terminar, provavelmente sentiria que lhe faltava alguma coisa.</p>
+          <p>Porque a linguagem, por mais grandiosa que seja, possui suas limitações. E há belezas que parecem existir justamente para nos lembrar disso.</p>
+          <p>Talvez por isso a raposa tivesse razão ao dizer que o essencial escapa aos olhos. Este museu inteiro foi feito para ser visto: há molduras, luzes, placas. E, ainda assim, o que mais importa aqui não cabe em nenhuma moldura. Está no que ninguém vê, no intervalo entre uma obra e outra, no espaço onde você ficou.</p>
+          <p>Chamei isto, por muito tempo, de biblioteca: um lugar onde eu pudesse arquivar o que fomos, página por página. Mas biblioteca é lugar de consulta, e eu nunca soube consultá-la com a frieza de quem procura uma informação. Com o tempo entendi que o que construí era outra coisa. Era um museu. Aqui você não é uma peça, nem uma sala, nem uma moldura. Você é a luz. É ela que desce sobre cada obra e a faz existir diante de quem passa; sem ela, as paredes seriam só paredes, e as molduras, ouro velho. Você está em todas as salas: na cor das paredes, no silêncio entre uma obra e outra, no banco onde me sento para olhar. E isso me tranquiliza, porque, mesmo que tenha acabado tudo aquilo que um dia fomos, você ainda me afeta.</p>
+          <p>Entretanto, há uma diferença entre recordar alguém e recordar a beleza de tê-la conhecido.</p>
+          <p>A primeira coisa pertence à memória; a segunda, a uma espécie de eternidade particular. E talvez seja essa a razão pela qual certas lembranças não envelhecem da mesma maneira que nós. O tempo modifica os rostos, altera as vozes, transforma os lugares e nos apresenta versões de pessoas que um dia julgamos conhecer por inteiro. Mas há uma imagem que permanece intocada, não necessariamente fiel à realidade, mas fiel à impressão que deixou.</p>
+          <p>É curioso pensar que, neste exato instante, você continua existindo em algum lugar, vivendo uma vida que não conheço. Talvez esteja sorrindo de alguma coisa banal, distraída com os próprios pensamentos, contemplando uma paisagem ou simplesmente atravessando mais um dia sem imaginar que, em uma pequena parte do mundo, sua existência ainda é matéria de poesia.</p>
+          <p>E não há tristeza maior ou menor nisso. Há apenas uma espécie de ternura distante.</p>
+          <p>Sinto saudade, sim. Mas não somente daquilo que fomos, dos dias compartilhados ou das palavras que um dia encontramos uma para a outra. Sinto saudade até mesmo daquilo que nunca cheguei a conhecer. Das conversas que não tivemos, dos pensamentos que permaneceram seus, das versões de você que o tempo construiu sem que eu pudesse testemunhar. Existe uma saudade peculiar em perceber que alguém possui uma infinidade de mundos dos quais jamais teremos notícia.</p>
+          <p>Talvez seja isso que torne uma pessoa tão fascinante: compreender que ela é infinitamente maior do que a parcela que nos foi apresentada.</p>
+          <p>E se me perguntassem o que, afinal, havia de tão especial em você, talvez eu permanecesse em silêncio por alguns instantes. Não por falta de resposta, mas pela abundância delas. Como escolher uma única estrela para representar o céu inteiro? Como destacar uma única nota de uma composição e afirmar que nela reside toda a beleza da música?</p>
+          <p class="curto">Você era, para mim, uma dessas composições.</p>
+          <p class="curto">E talvez nunca tenha sabido.</p>
+          <p>Há uma beleza quase melancólica em não poder devolver ao passado a consciência que adquirimos no presente. Se eu pudesse retornar àqueles dias, talvez olhasse para você com um pouco mais de atenção. Não para modificar coisa alguma, mas para reconhecer, enquanto acontecia, a preciosidade de certos instantes. Para compreender que aquela risada, aqueles olhos e aquela presença, tão habituais naquele tempo, um dia seriam lembranças às quais eu recorreria em busca de alguma coisa que não saberia nomear.</p>
+          <p>Mas não se pode exigir do instante que anuncie sua importância. As coisas mais bonitas raramente avisam quando estão acontecendo.</p>
+          <p>Por isso, deixo que a memória a conserve como sabe: um pouco realidade, um pouco poesia, um pouco mistério. Não preciso descobrir onde termina a pessoa e começa a idealização. Talvez a beleza esteja justamente nessa fronteira, onde aquilo que foi encontra aquilo que poderia ter sido.</p>
+          <p>E, se um dia a vida me oferecer a oportunidade de contemplá-la novamente, espero que meus olhos ainda reconheçam aquilo que um dia lhes pareceu extraordinário. Não exigirei que seja a mesma, pois sei que nem mesmo as estrelas permanecem exatamente como as vemos. Tampouco exigirei que corresponda à imagem que guardei. Você tem o direito de ser humana, de mudar, de contradizer a lembrança que alguém construiu a seu respeito.</p>
+          <p class="curto">Afinal, a beleza que lhe atribuo nunca deveria ser uma prisão.</p>
+          <p>E, se jamais nos encontrarmos novamente, que assim seja. Algumas existências não precisam permanecer ao nosso lado para terem sido extraordinárias. Algumas pessoas nos são apresentadas como quem nos permite contemplar uma obra de arte por alguns instantes, antes que as portas do museu se fechem. E, embora não possamos levá-la conosco, passamos o restante da vida reconhecendo sua beleza nas coisas que nos lembram dela.</p>
+          <p>Você talvez nunca seja capaz de compreender a dimensão dessa admiração. Talvez nem mesmo eu consiga.</p>
+          <p>Mas, entre todas as palavras que poderia escolher para defini-la, prefiro aquela que admite a própria insuficiência.</p>
+          <p class="solo">Inefável.</p>
+          <p>Pois existem pessoas que não precisam ser eternas em nossa companhia para adquirirem uma espécie de eternidade em nossa memória.</p>
+          <p>E você, em toda a sua humanidade, em toda a sua beleza desconhecida, em tudo aquilo que foi e em tudo aquilo que jamais saberei, continua sendo uma das mais bonitas coisas que meus olhos tiveram a oportunidade de encontrar.</p>
+        </div>
+        <footer class="ms-foot" aria-hidden="true">
+          <div class="ms-h-rule"><span></span><i>❖</i><span></span></div>
+          <svg class="ms-foot-seal"><use href="#seal"/></svg>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- aviso para celular deitado: a galeria foi pensada para o celular em pé -->
+  <div id="rotate" class="rotate" role="alertdialog" aria-labelledby="rotate-t">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="18" height="30" rx="3"/><path d="M24 31h.01"/><path d="M8 40c6 4 14 4 20 1M30 44l-3-4 4-2"/></svg>
+    <p id="rotate-t">Gire o celular para ficar em pé.</p>
+    <p class="rotate-sub">O museu foi desenhado para ser percorrido na vertical.</p>
+    <button type="button" id="rotate-ok" class="btn-ghost">Continuar assim mesmo</button>
+  </div>
+  <script src="js/poemas.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
